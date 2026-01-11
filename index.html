@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गीता दर्पण - भावनाओं का मार्गदर्शन</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --rose: #ff6b8b;
+            --purple: #8a2be2;
+            --blue: #00ccff;
+            --green: #2ecc71;
+            --dark: #0f0f1f;
+            --light: #f8f8f8;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c2e 0%, #1a1a4a 100%);
+            color: var(--light);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            min-height: 100vh;
+            cursor: none;
+            position: relative;
+        }
+
+        /* Enhanced Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 139, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(138, 43, 226, 0.05) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            position: relative;
+            background: linear-gradient(45deg, var(--gold), var(--rose), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* 3D Carousel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            perspective: 1500px;
+            margin: 40px 0;
+        }
+
+        .carousel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card {
+            position: absolute;
+            width: 320px;
+            height: 420px;
+            left: 50%;
+            top: 50%;
+            margin-left: -160px;
+            margin-top: -210px;
+            border-radius: 25px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--gold), var(--rose), var(--blue));
+            z-index: -1;
+            border-radius: 27px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 0.5;
+        }
+
+        .card:hover {
+            transform: translateZ(50px) scale(1.05);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+            transition: all 0.5s;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 20px currentColor);
+        }
+
+        .card-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--gold), var(--rose));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card-desc {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-number {
+            position: absolute;
+            bottom: 20px;
+            right: 25px;
+            font-size: 1.5rem;
+            color: var(--gold);
+            opacity: 0.5;
+            font-weight: bold;
+        }
+
+        /* Shlok Display on Card (Appears on tap) */
+        .card-shlok {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, rgba(20, 20, 40, 0.95), rgba(30, 30, 60, 0.95));
+            color: var(--gold);
+            font-family: 'Noto Sans Devanagari', serif;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px);
+            z-index: 2;
+        }
+
+        .card.active .card-shlok {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .shlok-text {
+            margin-bottom: 25px;
+            font-weight: 500;
+            font-size: 1.4rem;
+        }
+
+        .shlok-meaning {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .shlok-chapter {
+            color: var(--rose);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .close-shlok {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .close-shlok:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Special Shlok Modal */
+        .special-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .special-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .special-content {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.95), rgba(40, 40, 80, 0.95));
+            width: 90%;
+            max-width: 500px;
+            border-radius: 30px;
+            padding: 40px;
+            position: relative;
+            border: 2px solid var(--gold);
+            box-shadow: 
+                0 0 50px rgba(255, 215, 0, 0.3),
+                0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            animation: modalAppear 0.5s forwards;
+            text-align: center;
+        }
+
+        @keyframes modalAppear {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .special-icon {
+            font-size: 60px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .special-title {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .special-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .special-shlok-text {
+            font-family: 'Noto Sans Devanagari', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .special-shlok-meaning {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .special-shlok-chapter {
+            color: var(--rose);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        .close-special {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-special:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            z-index: 10;
+        }
+
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .control-btn:hover::before {
+            left: 100%;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--gold);
+        }
+
+        .center-btn {
+            background: linear-gradient(45deg, var(--purple), var(--rose));
+            border: none;
+            color: white;
+            width: 80px;
+            height: 80px;
+        }
+
+        .center-btn:hover {
+            background: linear-gradient(45deg, var(--rose), var(--purple));
+            box-shadow: 0 0 30px var(--rose);
+        }
+
+        /* Navigation Dots */
+        .dots {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .dot::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .dot.active::after {
+            opacity: 0.5;
+        }
+
+        /* Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+        }
+
+        .cursor-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+        }
+
+        .cursor-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        /* Trail */
+        .trail {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--rose);
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.6;
+            animation: trailFade 0.6s forwards;
+        }
+
+        @keyframes trailFade {
+            to {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+
+        /* Animated Om Symbol - WITHOUT ROTATION */
+        .om-symbol {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 300px;
+            color: rgba(255, 215, 0, 0.03);
+            z-index: -1;
+            font-family: 'Noto Sans Devanagari', serif;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .audio-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .audio-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        .volume-slider {
+            width: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 5px 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+        }
+
+        .volume-slider.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .volume-slider input {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .card {
+                width: 280px;
+                height: 380px;
+                margin-left: -140px;
+                margin-top: -190px;
+                padding: 25px;
+            }
+            
+            .card-title {
+                font-size: 1.8rem;
+            }
+            
+            .card-shlok {
+                padding: 30px 20px;
+            }
+            
+            .shlok-text {
+                font-size: 1.2rem;
+            }
+            
+            .special-content {
+                padding: 30px 20px;
+                max-width: 90%;
+            }
+            
+            .special-shlok-text {
+                font-size: 1.3rem;
+            }
+            
+            .om-symbol {
+                font-size: 200px;
+            }
+            
+            .controls {
+                gap: 20px;
+            }
+            
+            .control-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+            
+            .center-btn {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .audio-controls {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Om Symbol - WITHOUT ROTATION -->
+    <div class="om-symbol">ॐ</div>
+    
+    <!-- Special Shlok Modal -->
+    <div class="special-modal" id="specialModal">
+        <div class="special-content">
+            <button class="close-special" onclick="closeSpecialShlok()">&times;</button>
+            <div class="special-icon">🌟</div>
+            <h2 class="special-title">विशेष श्लोक</h2>
+            <p class="special-subtitle">सभी भावनाओं के लिए प्रेरणादायक</p>
+            <div class="special-shlok-text" id="specialShlokText"></div>
+            <div class="special-shlok-meaning" id="specialShlokMeaning"></div>
+            <div class="special-shlok-chapter" id="specialShlokChapter"></div>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">गीता दर्पण</h1>
+            <p class="subtitle">भावनाओं के आईने में गीता का प्रतिबिंब</p>
+        </div>
+        
+        <!-- 3D Carousel -->
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <!-- Cards will be added here -->
+            </div>
+        </div>
+        
+        <!-- Navigation Dots -->
+        <div class="dots" id="dots">
+            <!-- Dots will be added here -->
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" onclick="rotateCarousel('left')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="control-btn center-btn" onclick="showRandomSpecialShlok()">
+                <i class="fas fa-star"></i>
+            </button>
+            <button class="control-btn" onclick="rotateCarousel('right')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <div class="volume-slider" id="volumeSlider">
+            <input type="range" min="0" max="100" value="30" id="volumeControl">
+        </div>
+        <button class="audio-btn" onclick="toggleAudio()" id="audioToggle">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+    
+    <!-- Audio Elements - CHANGE THIS FOR YOUR LOCAL FILE -->
+    <audio id="omSound" loop>
+        <source src="om-sound.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // ========== DATA ==========
+        const emotions = [
+            {
+                id: 1,
+                title: "दुःख",
+                desc: "जब दिल भारी लगे",
+                icon: "😔",
+                color: "#4a90e2",
+                shloks: [
+                    {
+                        text: "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते॥",
+                        meaning: "दुःख में जिसका मन विचलित नहीं होता, सुख में जो आसक्त नहीं होता, जो राग, भय और क्रोध से मुक्त है - ऐसा धीर पुरुष ही स्थिरबुद्धि कहलाता है।",
+                        chapter: "भगवद्गीता 2.56"
+                    },
+                    {
+                        text: "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",
+                        meaning: "हे अर्जुन! शीत-गर्म, सुख-दुःख देने वाले इन्द्रिय और विषयों के संयोग तो उत्पन्न होने और नष्ट होने वाले अनित्य हैं, उन्हें तू सहन कर।",
+                        chapter: "भगवद्गीता 2.14"
+                    },
+                    {
+                        text: "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ।\nसमदुःखसुखं धीरं सोऽमृतत्वाय कल्पते॥",
+                        meaning: "हे पुरुषश्रेष्ठ! जिस पुरुष को ये (सुख-दुःख) व्याकुल नहीं करते, जो समदुःखसुख और धीर है, वह मोक्ष के योग्य होता है।",
+                        chapter: "भगवद्गीता 2.15"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "आनंद",
+                desc: "खुशियों के पल",
+                icon: "😊",
+                color: "#FFD700",
+                shloks: [
+                    {
+                        text: "तुष्टः सततं योगी यतात्मा दृढनिश्चयः।\nमय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः॥",
+                        meaning: "सदा संतुष्ट, योगयुक्त, आत्मसंयमी, दृढ़ निश्चयी, जिसके मन और बुद्धि मुझमें अर्पित हैं - ऐसा भक्त मुझे प्रिय है।",
+                        chapter: "भगवद्गीता 12.14"
+                    },
+                    {
+                        text: "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन।\nसुखं वा यदि वा दुःखं स योगी परमो मतः॥",
+                        meaning: "हे अर्जुन! जो योगी आत्मा की उपमा से सर्वत्र समभाव से देखता है, सुख में हों या दुःख में, वह परम योगी माना जाता है।",
+                        chapter: "भगवद्गीता 6.32"
+                    },
+                    {
+                        text: "सुखं त्विदानीं त्रिविधं शृणु मे भरतर्षभ।\nअभ्यासाद्रमते यत्र दुःखान्तं च निगच्छति॥",
+                        meaning: "हे भरतश्रेष्ठ! अब मुझसे तीन प्रकार के सुख को सुन, जिसका अभ्यास करने में मनुष्य रमता है और जिसका अंत दुःख में होता है।",
+                        chapter: "भगवद्गीता 18.36"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "क्रोध",
+                desc: "जब मन अशांत हो",
+                icon: "😠",
+                color: "#ff6b6b",
+                shloks: [
+                    {
+                        text: "क्रोधाद्भवति सम्मोहः सम्मोहात्स्मृतिविभ्रमः।\nस्मृतिभ्रंशाद्बुद्धिनाशो बुद्धिनाशात्प्रणश्यति॥",
+                        meaning: "क्रोध से सम्मोह उत्पन्न होता है, सम्मोह से स्मृति भ्रमित होती है, स्मृति भ्रष्ट होने से बुद्धि नष्ट होती है और बुद्धि नष्ट होने पर मनुष्य का पतन हो जाता है।",
+                        chapter: "भगवद्गीता 2.63"
+                    },
+                    {
+                        text: "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।\nसङ्गात्संजायते कामः कामात्क्रोधोऽभिजायते॥",
+                        meaning: "विषयों का चिंतन करने वाले पुरुष में उन विषयों के प्रति आसक्ति उत्पन्न होती है, आसक्ति से कामना उत्पन्न होती है और कामना से क्रोध उत्पन्न होता है।",
+                        chapter: "भगवद्गीता 2.62"
+                    },
+                    {
+                        text: "क्रोधो लोभश्च मोहश्च त्रिविधं दुःखमुच्यते।\nएतत्क्षेत्रस्य दोषजं प्रकृतिस्थस्य भारत॥",
+                        meaning: "हे भरतवंशी! क्रोध, लोभ और मोह - ये तीन प्रकार के दुःख कहे गए हैं। ये शरीरधारी प्रकृतिस्थ जीव के दोष से उत्पन्न होते हैं।",
+                        chapter: "भगवद्गीता 16.21"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "भय",
+                desc: "अनिश्चितता के समय",
+                icon: "😨",
+                color: "#8a2be2",
+                shloks: [
+                    {
+                        text: "अभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः।\nदानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम्॥",
+                        meaning: "अभय, सत्त्वशुद्धि, ज्ञानयोग में स्थिति, दान, इंद्रियनिग्रह, यज्ञ, स्वाध्याय, तप और सरलता - ये सब दैवी सम्पदा के लक्षण हैं।",
+                        chapter: "भगवद्गीता 16.1-3"
+                    },
+                    {
+                        text: "न जायते म्रियते वा कदाचि न्नायं भूत्वा भविता वा न भूयः।\nअजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे॥",
+                        meaning: "यह आत्मा किसी काल में भी न तो जन्मता है और न मरता ही है, न यह उत्पन्न होकर फिर होने वाला ही है, क्योंकि यह अजन्मा, नित्य, सनातन और पुरातन है, शरीर के मारे जाने पर भी यह नहीं मारा जाता।",
+                        chapter: "भगवद्गीता 2.20"
+                    },
+                    {
+                        text: "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि।\nतथा शरीराणि विहाय जीर्णा न्यन्यानि संयाति नवानि देही॥",
+                        meaning: "जैसे मनुष्य पुराने वस्त्रों को त्याग कर नए वस्त्रों को ग्रहण करता है, वैसे ही जीवात्मा पुराने शरीरों को त्याग कर नए शरीरों को प्राप्त होता है।",
+                        chapter: "भगवद्गीता 2.22"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "भ्रम",
+                desc: "जब राह न सूझे",
+                icon: "😕",
+                color: "#00ccff",
+                shloks: [
+                    {
+                        text: "बुद्धौ शरणमन्विच्छ कृपणाः फलहेतवः।\nयतस्त्वं धर्मसंमूढो विचार्यैतदशेषतः॥",
+                        meaning: "हे धर्मसंमूढ! तू फल की इच्छा करने वाले कृपणों की बुद्धि का आश्रय न ले, इस विषय को पूरी तरह विचार कर।",
+                        chapter: "भगवद्गीता 2.49"
+                    },
+                    {
+                        text: "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः।\nअहङ्कारविमूढात्मा कर्ताहमिति मन्यते॥",
+                        meaning: "प्रकृति के गुणों द्वारा सम्पन्न किए जाने वाले समस्त कर्मों को अहंकार से मोहित होकर मूढ़ व्यक्ति 'मैं कर्ता हूँ' ऐसा मानता है।",
+                        chapter: "भगवद्गीता 3.27"
+                    },
+                    {
+                        text: "त्रैगुण्यविषया वेदा निस्त्रैगुण्यो भवार्जुन।\nनिर्द्वन्द्वो नित्यसत्त्वस्थो निर्योगक्षेम आत्मवान्॥",
+                        meaning: "हे अर्जुन! वेद तीनों गुणों के विषय में कहने वाले हैं, तू इन तीनों गुणों से रहित हो जा, द्वन्द्वों से रहित, सत्त्व में स्थिर रहने वाला, योगक्षेम से रहित और आत्मा में स्थित हो जा।",
+                        chapter: "भगवद्गीता 2.45"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "तनाव",
+                desc: "जब बोझ लगे भारी",
+                icon: "😫",
+                color: "#2ecc71",
+                shloks: [
+                    {
+                        text: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनंजय।\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥",
+                        meaning: "हे धनंजय! आसक्ति को त्यागकर, सिद्धि-असिद्धि में समभाव रखते हुए योग में स्थित होकर कर्म करो। समत्व को ही योग कहते हैं।",
+                        chapter: "भगवद्गीता 2.48"
+                    },
+                    {
+                        text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+                        meaning: "तेरा कर्म करने में ही अधिकार है, फलों में कभी नहीं। इसलिए तू कर्मों के फल का हेतु मत हो और तेरी अकर्मण्यता में भी आसक्ति न हो।",
+                        chapter: "भगवद्गीता 2.47"
+                    },
+                    {
+                        text: "यदृच्छालाभसंतुष्टो द्वन्द्वातीतो विमत्सरः।\nसमः सिद्धावसिद्धौ च कृत्वापि न निबध्यते॥",
+                        meaning: "जो यदृच्छालाभ से संतुष्ट, द्वन्द्वों से अतीत, ईर्ष्या रहित, सिद्धि और असिद्धि में समभाव रखने वाला है, वह कर्म करके भी बंधता नहीं है।",
+                        chapter: "भगवद्गीता 4.22"
+                    }
+                ]
+            }
+        ];
+
+        // Special Common Shloks
+        const specialShloks = [
+            {
+                text: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥",
+                meaning: "हे भारत! जब-जब धर्म की हानि और अधर्म की वृद्धि होती है, तब-तब ही मैं अपनी रचना करता हूँ।",
+                chapter: "भगवद्गीता 4.7"
+            },
+            {
+                text: "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।\nधर्मसंस्थापनार्थाय सम्भवामि युगे युगे॥",
+                meaning: "सज्जनों के कल्याण के लिए, दुष्टों के विनाश के लिए और धर्म की स्थापना के लिए मैं युग-युग में प्रकट होता हूँ।",
+                chapter: "भगवद्गीता 4.8"
+            },
+            {
+                text: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
+                meaning: "सभी धर्मों को त्याग कर केवल मेरी शरण में आ जा। मैं तुझे सब पापों से मुक्त कर दूँगा, तू शोक मत कर।",
+                chapter: "भगवद्गीता 18.66"
+            }
+        ];
+
+        // ========== AUDIO MANAGEMENT ==========
+        const omSound = document.getElementById('omSound');
+        let isOmPlaying = false; // Start with audio off
+        let volume = 0.3;
+
+        function initAudio() {
+            // Set initial volume
+            omSound.volume = volume;
+            
+            // Update UI - start with muted
+            updateAudioUI();
+            
+            // Setup volume control
+            document.getElementById('volumeControl').addEventListener('input', (e) => {
+                volume = e.target.value / 100;
+                omSound.volume = volume;
+            });
+            
+            // Toggle volume slider visibility
+            const audioToggle = document.getElementById('audioToggle');
+            const volumeSlider = document.getElementById('volumeSlider');
+            
+            audioToggle.addEventListener('mouseenter', () => {
+                volumeSlider.classList.add('show');
+            });
+            
+            audioToggle.addEventListener('mouseleave', () => {
+                setTimeout(() => {
+                    if (!volumeSlider.matches(':hover')) {
+                        volumeSlider.classList.remove('show');
+                    }
+                }, 300);
+            });
+            
+            volumeSlider.addEventListener('mouseleave', () => {
+                setTimeout(() => {
+                    if (!audioToggle.matches(':hover')) {
+                        volumeSlider.classList.remove('show');
+                    }
+                }, 300);
+            });
+            
+            // Enable audio on first user interaction
+            document.addEventListener('click', () => {
+                if (!isOmPlaying) {
+                    toggleAudio();
+                }
+            }, { once: true });
+        }
+
+        function toggleAudio() {
+            if (isOmPlaying) {
+                omSound.pause();
+                isOmPlaying = false;
+            } else {
+                omSound.play().catch(e => {
+                    console.log("Audio play failed:", e);
+                });
+                isOmPlaying = true;
+            }
+            updateAudioUI();
+        }
+
+        function updateAudioUI() {
+            const audioToggle = document.getElementById('audioToggle');
+            if (isOmPlaying) {
+                audioToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                audioToggle.style.color = 'var(--gold)';
+            } else {
+                audioToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                audioToggle.style.color = 'rgba(255, 255, 255, 0.5)';
+            }
+        }
+
+        // ========== TRACK USER SHLOK HISTORY ==========
+        let userShlokHistory = {};
+        let specialShlokHistory = [];
+
+        // ========== 3D CAROUSEL ==========
+        let currentAngle = 0;
+        const angleStep = 360 / emotions.length;
+        let currentIndex = 0;
+        let isRotating = false;
+        let activeCard = null;
+
+        function initCarousel() {
+            const carousel = document.getElementById('carousel');
+            const dots = document.getElementById('dots');
+            
+            emotions.forEach((emotion, index) => {
+                // Create card
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.index = index;
+                card.dataset.emotionId = emotion.id;
+                
+                const angle = index * angleStep;
+                card.style.transform = `rotateY(${angle}deg) translateZ(500px)`;
+                
+                // Create shlok container (initially hidden)
+                const shlokContainer = document.createElement('div');
+                shlokContainer.className = 'card-shlok';
+                shlokContainer.innerHTML = `
+                    <button class="close-shlok" onclick="closeShlok(this)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="shlok-text" id="shlokText-${emotion.id}"></div>
+                    <div class="shlok-meaning" id="shlokMeaning-${emotion.id}"></div>
+                    <div class="shlok-chapter" id="shlokChapter-${emotion.id}"></div>
+                `;
+                
+                card.innerHTML = `
+                    <div class="card-icon" style="color: ${emotion.color}">${emotion.icon}</div>
+                    <h2 class="card-title">${emotion.title}</h2>
+                    <p class="card-desc">${emotion.desc}</p>
+                    <div class="card-number">${emotion.id}</div>
+                `;
+                
+                card.appendChild(shlokContainer);
+                
+                card.addEventListener('click', (e) => {
+                    if (!isRotating && e.target.closest('.close-shlok') === null) {
+                        rotateToCard(index);
+                        showRandomShlok(emotion);
+                        createParticles(emotion.color);
+                    }
+                });
+                
+                carousel.appendChild(card);
+                
+                // Create dot
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (index === 0) dot.classList.add('active');
+                dot.dataset.index = index;
+                dot.addEventListener('click', () => {
+                    if (!isRotating) {
+                        rotateToCard(index);
+                    }
+                });
+                dots.appendChild(dot);
+            });
+            
+            updateCarousel();
+        }
+
+        function rotateCarousel(direction) {
+            if (isRotating) return;
+            
+            isRotating = true;
+            
+            if (direction === 'left') {
+                currentIndex = (currentIndex - 1 + emotions.length) % emotions.length;
+                currentAngle += angleStep;
+            } else {
+                currentIndex = (currentIndex + 1) % emotions.length;
+                currentAngle -= angleStep;
+            }
+            
+            updateCarousel();
+            updateDots();
+            
+            setTimeout(() => {
+                isRotating = false;
+            }, 1000);
+        }
+
+        function rotateToCard(index) {
+            if (isRotating) return;
+            
+            isRotating = true;
+            currentIndex = index;
+            currentAngle = -index * angleStep;
+            
+            updateCarousel();
+            updateDots();
+            
+            setTimeout(() => {
+                isRotating = false;
+            }, 1000);
+        }
+
+        function updateCarousel() {
+            const carousel = document.getElementById('carousel');
+            carousel.style.transform = `rotateY(${currentAngle}deg)`;
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== SHLOK DISPLAY ==========
+        function showRandomShlok(emotion) {
+            // Close any currently open shlok
+            if (activeCard) {
+                activeCard.classList.remove('active');
+            }
+            
+            // Get emotion ID
+            const emotionId = emotion.id;
+            
+            // Get available shloks
+            const shloks = emotion.shloks;
+            
+            // Get last shown shlok index for this emotion
+            const lastShlokIndex = userShlokHistory[emotionId] || -1;
+            
+            // Find next shlok index (rotate through all shloks)
+            let nextIndex;
+            if (lastShlokIndex === -1) {
+                // First time - start with random
+                nextIndex = Math.floor(Math.random() * shloks.length);
+            } else {
+                // Next in sequence
+                nextIndex = (lastShlokIndex + 1) % shloks.length;
+            }
+            
+            // Update history
+            userShlokHistory[emotionId] = nextIndex;
+            
+            // Get the shlok
+            const shlok = shloks[nextIndex];
+            
+            // Update display
+            document.getElementById(`shlokText-${emotionId}`).textContent = shlok.text;
+            document.getElementById(`shlokMeaning-${emotionId}`).textContent = shlok.meaning;
+            document.getElementById(`shlokChapter-${emotionId}`).textContent = shlok.chapter;
+            
+            // Show on current card
+            const cards = document.querySelectorAll('.card');
+            const currentCard = cards[currentIndex];
+            currentCard.classList.add('active');
+            activeCard = currentCard;
+            
+            // Update shlok container color
+            const shlokContainer = currentCard.querySelector('.card-shlok');
+            shlokContainer.style.borderColor = `${emotion.color}60`;
+            shlokContainer.style.background = `linear-gradient(135deg, ${emotion.color}15, rgba(30, 30, 60, 0.95))`;
+        }
+
+        function showRandomSpecialShlok() {
+            // Close any emotion shlok if open
+            if (activeCard) {
+                activeCard.classList.remove('active');
+                activeCard = null;
+            }
+            
+            // Get random special shlok
+            const randomIndex = Math.floor(Math.random() * specialShloks.length);
+            const shlok = specialShloks[randomIndex];
+            
+            // Update modal content
+            document.getElementById('specialShlokText').textContent = shlok.text;
+            document.getElementById('specialShlokMeaning').textContent = shlok.meaning;
+            document.getElementById('specialShlokChapter').textContent = shlok.chapter;
+            
+            // Show modal
+            document.getElementById('specialModal').classList.add('active');
+            
+            createParticles('#FFD700');
+        }
+
+        function closeSpecialShlok() {
+            document.getElementById('specialModal').classList.remove('active');
+        }
+
+        function closeShlok(closeBtn) {
+            const card = closeBtn.closest('.card');
+            if (card) {
+                card.classList.remove('active');
+                activeCard = null;
+            }
+        }
+
+        // ========== CUSTOM CURSOR ==========
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Create trail
+            createTrail(e.clientX, e.clientY);
+        });
+
+        function animateCursor() {
+            // Smooth cursor movement
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            
+            cursor.style.left = `${cursorX}px`;
+            cursor.style.top = `${cursorY}px`;
+            
+            requestAnimationFrame(animateCursor);
+        }
+
+        function createTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            
+            // Random color for trail
+            const colors = ['#FFD700', '#ff6b8b', '#00ccff', '#2ecc71'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            trail.style.backgroundColor = color;
+            
+            // Random size
+            const size = Math.random() * 15 + 5;
+            trail.style.width = `${size}px`;
+            trail.style.height = `${size}px`;
+            
+            // Position
+            trail.style.left = `${x - size/2}px`;
+            trail.style.top = `${y - size/2}px`;
+            
+            // Random animation duration
+            trail.style.animationDuration = `${Math.random() * 0.3 + 0.3}s`;
+            
+            document.body.appendChild(trail);
+            
+            // Remove after animation
+            setTimeout(() => {
+                trail.remove();
+            }, 600);
+            
+            // Clean up old trails
+            const trails = document.querySelectorAll('.trail');
+            if (trails.length > 15) {
+                trails[0].remove();
+            }
+        }
+
+        // ========== PARTICLES ==========
+        function createParticles(color) {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'fixed';
+                    particle.style.width = `${Math.random() * 15 + 5}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+                    particle.style.borderRadius = '50%';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '9997';
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    particle.style.opacity = '0.7';
+                    
+                    document.body.appendChild(particle);
+                    
+                    // Animate
+                    const duration = Math.random() * 800 + 400;
+                    particle.animate([
+                        { transform: 'scale(1)', opacity: 0.7 },
+                        { transform: `scale(0) translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'ease-out'
+                    });
+                    
+                    setTimeout(() => particle.remove(), duration);
+                }, i * 50);
+            }
+        }
+
+        // ========== KEYBOARD CONTROLS ==========
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                rotateCarousel('left');
+            } else if (e.key === 'ArrowRight') {
+                rotateCarousel('right');
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                const currentEmotion = emotions[currentIndex];
+                showRandomShlok(currentEmotion);
+            } else if (e.key === 'Escape') {
+                if (activeCard) {
+                    activeCard.classList.remove('active');
+                    activeCard = null;
+                }
+                closeSpecialShlok();
+            } else if (e.key === 's' || e.key === 'S') {
+                showRandomSpecialShlok();
+            } else if (e.key === 'm' || e.key === 'M') {
+                toggleAudio();
+            }
+            
+            // Number keys 1-6
+            const num = parseInt(e.key);
+            if (num >= 1 && num <= 6) {
+                rotateToCard(num - 1);
+                setTimeout(() => {
+                    showRandomShlok(emotions[num - 1]);
+                }, 300);
+            }
+        });
+
+        // ========== INITIALIZATION ==========
+        window.addEventListener('load', () => {
+            // Initialize audio
+            initAudio();
+            
+            // Initialize carousel
+            initCarousel();
+            
+            // Start cursor animation
+            animateCursor();
+            
+            // Auto-rotate carousel every 8 seconds
+            setInterval(() => {
+                if (!isRotating && !activeCard && !document.getElementById('specialModal').classList.contains('active')) {
+                    rotateCarousel('right');
+                }
+            }, 8000);
+            
+            // Close shlok when clicking outside
+            document.addEventListener('click', (e) => {
+                if (activeCard && !activeCard.contains(e.target) && !e.target.closest('.card-shlok')) {
+                    activeCard.classList.remove('active');
+                    activeCard = null;
+                }
+            });
+            
+            // Close special modal when clicking outside
+            document.getElementById('specialModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('specialModal')) {
+                    closeSpecialShlok();
+                }
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Re-center cursor
+            cursorX = mouseX;
+            cursorY = mouseY;
+        });
+    </script>
+</body>
+</html>
